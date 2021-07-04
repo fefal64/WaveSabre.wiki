@@ -51,5 +51,5 @@ cmake -B build -G Xcode
 * Get the file `gm.dls` from a ms-windows system; the file is located at `%WINDIR%\System32\drivers`.
 * Copy `gm.dls` to folder `~/Library/Audio/Sounds/Banks` in your macOS system.
 
-That's all. WaveSabre VSTs should appear under Plug-Ins / VST / User.
+That's all. WaveSabre VSTs should appear in Ableton Live under Plug-Ins / VST / User.
 
