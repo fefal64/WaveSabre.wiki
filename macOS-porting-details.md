@@ -77,7 +77,7 @@ In `Vsts/CMakeLists.txt` the following changes were introduced:
 Usage of VSTGUI also required some modifications:
 * vstsdk contains a reference to `Quicktime.h`, which is not available anymore. Required definitions can be found in `Carbon.h`. So a hand made modification is required in the vstsdk source code.
 * For image files, we use the filename instead of a resource identifier. Using resource identifiers in macOS will require a filename with the pattern `"bmp%05d.(png|bmp|jpg|pict)"`.
-* VSTs targeting macOS 64bit, requires the use of CNewFileSelector instead of CFileSelector. So the change was made for both platforms. For the VST Editor that use now CNewFileSelector it is required to implement CBaseObject, so it can receive `notify()` messages then the file is selected.
+* VSTs targeting macOS 64bit, requires the use of CNewFileSelector instead of CFileSelector. So the change was made for both platforms. For the VST Editor that use now CNewFileSelector it is required to implement CBaseObject, so it can receive `notify()` messages when the file is selected.
 * VSTGUI does not offer alert message facilities, so the macOS equivalence of a win32 MessageBoxA() was included.
 * Extra VST SDK code was required for macOS: `cocoasupport.mm` (yes, Objective-C; no problem) and `cvstguitimer.cpp`.
 
