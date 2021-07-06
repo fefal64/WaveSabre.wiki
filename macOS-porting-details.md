@@ -86,3 +86,10 @@ Usage of VSTGUI also required some modifications:
 Audio samples are stored in the binary serialization of the VST configuration (chunks in VST terminology).
 
 Some data structures used in the binary format are defined in the Win32 API header files. Equivalent data structures were defined in the new file `Win32defs.h` to make the compiler happy.
+
+# TODO
+
+Somebody must do something about this:
+* Compile and test this branch in Windows to check that nothing has been broken.
+* Add decoding with libgsm for other platforms.
+
