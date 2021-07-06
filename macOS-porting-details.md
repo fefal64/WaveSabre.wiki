@@ -21,7 +21,7 @@ WaveSabreVstLib contains a custom VST plugin framework used by all WaveSabre VST
 
 # GSM stuff.
 
-Ferris's main concern about porting WaveSabre to other platforms was the GSM encoder (a proprietary Microsoft embrace-extend-extinguish version), that is available by default in Windows. But this encoding is also available in Apple AudioToolbox framework, with a caveat: only for decoding.
+The main concern about porting WaveSabre to other platforms was the GSM encoder (a proprietary Microsoft embrace-extend-extinguish version), that is available by default in Windows. But this encoding is also available in Apple AudioToolbox framework, with a caveat: only for decoding.
 
 FFmpeg libavcodec can handle the propietary MS GSM variant:
 * Using libgsm (encoding and decoding).
@@ -87,9 +87,12 @@ Audio samples are stored in the binary serialization of the VST configuration (c
 
 Some data structures used in the binary format are defined in the Win32 API header files. Equivalent data structures were defined in the new file `Win32defs.h` to make the compiler happy.
 
-# TODO
+# TODO.
 
 Somebody must do something about this:
 * Compile and test this branch in Windows to check that nothing has been broken.
 * Add decoding with libgsm for other platforms.
 
+# Other ports.
+
+Let me die! I didn't get noticed that the [Alkama fork](https://github.com/alkama/WaveSabre/commit/4dd79e2a6175e0e9d2c87278a72ad0d00131b20b) had also some work in progress. 
