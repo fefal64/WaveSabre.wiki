@@ -80,6 +80,7 @@ Usage of VSTGUI also required some modifications:
 * VSTs targeting macOS 64bit, requires the use of CNewFileSelector instead of CFileSelector. So the change was made for both platforms. For the VST Editor that use now CNewFileSelector it is required to implement CBaseObject, so it can receive `notify()` messages when the file is selected.
 * VSTGUI does not offer alert message facilities, so the macOS equivalence of a win32 MessageBoxA() was included.
 * Extra VST SDK code was required for macOS: `cocoasupport.mm` (yes, Objective-C; no problem) and `cvstguitimer.cpp`.
+* For Windows, the Extra VST SDK code is `winfileselector.cpp`. This also requires `#define _WIN32_WINNT` to `0x0600` in `vstgui.h`, because of the redefinition in `winfileselector.cpp`. Did not find any other way to fix this; `CNewFileSelector` is implemente with Vista file selector.
 
 # Windows legacy.
 
@@ -90,8 +91,8 @@ Some data structures used in the binary format are defined in the Win32 API head
 # TODO.
 
 Somebody must do something about this:
-* Compile and test this branch in Windows to check that nothing has been broken.
 * Add decoding with libgsm for other platforms.
+* Port the player.
 
 # Other ports.
 
